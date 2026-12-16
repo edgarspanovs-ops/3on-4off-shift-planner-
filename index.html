@@ -122,12 +122,6 @@
           <i class="ph-bold ph-sliders-horizontal text-indigo-400 text-sm"></i>
           <span>Cycle Anchor</span>
         </button>
-
-        <!-- Export ICS -->
-        <button onclick="exportICS()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition" title="Export schedule &amp; holidays to Google/Apple/Outlook Calendar (.ics)">
-          <i class="ph-bold ph-download-simple text-sky-400 text-sm"></i>
-          <span class="hidden sm:inline">Export .ICS</span>
-        </button>
       </div>
 
     </div>
@@ -832,9 +826,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
+        const nowInit = new Date();
         return {
           ...defaultState,
           ...parsed,
+          currentYear: nowInit.getFullYear(),
+          currentMonth: nowInit.getMonth(),
           overrides: parsed.overrides || {}
         };
       } catch (e) {
@@ -1074,7 +1071,8 @@
         gridWrapperClass = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
       }
 
-      const todayISO = '2026-11-14'; // Matches current reference date or system date
+      const nowForToday = new Date();
+      const todayISO = toISODate(nowForToday.getFullYear(), nowForToday.getMonth(), nowForToday.getDate());
 
       const monthsHTML = months.map(({ year, month0 }) => {
         return buildSingleMonthHTML(year, month0, isCompact, todayISO);
@@ -1735,12 +1733,12 @@
     }
 
     function goToToday() {
-      // Default current context date: November 2026
-      state.currentYear = 2026;
-      state.currentMonth = 10;
+      const now = new Date();
+      state.currentYear = now.getFullYear();
+      state.currentMonth = now.getMonth();
       saveState();
       renderApp();
-      showToast('Jumped to November 2026', 'indigo');
+      showToast(`Jumped to ${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`, 'indigo');
     }
 
     function setViewMode(mode) {
