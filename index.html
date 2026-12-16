@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>3-On 4-Off Rotating Shift Schedule &amp; Holiday Planner</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Shift Planner">
-  <meta name="mobile-web-app-capable" content="yes">
+
+
+
   <meta name="theme-color" content="#0f172a">
-  <link id="appManifest" rel="manifest" href="./manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,12 +128,6 @@
           <i class="ph-bold ph-download-simple text-sky-400 text-sm"></i>
           <span class="hidden sm:inline">Export .ICS</span>
         </button>
-
-        <!-- Install / Add to Home Screen Guide Button -->
-        <button onclick="openInstallModal()" class="px-3 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-xs font-bold text-indigo-300 border border-indigo-500/40 flex items-center gap-1.5 transition" title="Install on Phone or Desktop Home Screen">
-          <i class="ph-bold ph-device-mobile-speaker text-indigo-400 text-sm"></i>
-          <span>Add to Home Screen</span>
-        </button>
       </div>
 
     </div>
@@ -167,6 +159,31 @@
         </button>
         <button onclick="toggleMultiSelectMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold transition">
           Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Live Date, Time & Today's Shift Status Bar -->
+  <div class="bg-slate-900/90 border-b border-slate-800 px-3 sm:px-6 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
+          <i class="ph-bold ph-clock text-sky-400 text-base"></i>
+          <span id="liveClockTime" class="text-base sm:text-lg font-extrabold text-white tabular-nums tracking-tight">--:--:--</span>
+        </div>
+        <div>
+          <p id="liveClockDate" class="text-xs sm:text-sm font-bold text-slate-100">Loading date...</p>
+          <p id="liveClockTimezone" class="text-[10px] text-slate-400">Local Device Time</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="todayShiftStatusPill" class="px-3 py-1 rounded-full text-xs font-extrabold border bg-slate-800 text-slate-300 border-slate-700">
+          Today: --
+        </span>
+        <button onclick="goToToday()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
+          Jump to Today
         </button>
       </div>
     </div>
@@ -674,6 +691,35 @@
       </div>
 
       <div class="mt-4 space-y-4 text-xs">
+        <!-- Pattern Type Switcher -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Shift Pattern Mode</label>
+          <select id="patternModeSelect" onchange="togglePatternModeUI()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="8week">8-Week Rotating (4w Mon–Wed / 4w Thu–Sat)</option>
+            <option value="custom">Custom Repeating Pattern (Any On/Off Cycle)</option>
+          </select>
+        </div>
+
+        <!-- Custom Pattern Builder (shown when Custom mode selected) -->
+        <div id="customPatternBuilder" class="hidden p-3 rounded-xl bg-slate-950 border border-indigo-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-300">Custom Cycle Sequence</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="applyCustomPreset('3on4off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">3/4</button>
+              <button type="button" onclick="applyCustomPreset('4on4off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">4/4</button>
+              <button type="button" onclick="applyCustomPreset('2on2off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">2/2</button>
+              <button type="button" onclick="applyCustomPreset('5on2off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">5/2</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Tap any day button to toggle <strong>W</strong> (Work) / <strong>O</strong> (Off). Repeats from your start date.</p>
+          <div id="customPatternButtons" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="addCustomPatternDay('W')" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-[11px] font-bold">+ Work Day</button>
+            <button type="button" onclick="addCustomPatternDay('O')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-bold">+ Off Day</button>
+            <button type="button" onclick="removeLastCustomPatternDay()" class="ml-auto px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-bold">- Remove</button>
+          </div>
+        </div>
+
         <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 leading-relaxed">
           Your pattern repeats every <strong>8 weeks (56 days)</strong>:
           <ul class="list-disc list-inside mt-1 space-y-0.5 text-slate-400">
@@ -742,89 +788,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: Add to Home Screen / App Install Instructions -->
-  <div id="installAppModal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 flex">
-    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-            <i class="ph-bold ph-device-mobile-speaker text-lg"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-white">Add Shift Planner to Home Screen</h3>
-            <p class="text-xs text-slate-400">Use it full-screen like a native mobile app</p>
-          </div>
-        </div>
-        <button onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
 
-      <div class="mt-4 space-y-4 text-xs">
-        <!-- Direct Native Install Prompt (if browser supports beforeinstallprompt) -->
-        <div id="nativeInstallBanner" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between gap-3">
-          <div>
-            <p class="font-bold text-emerald-300 text-sm">One-Tap App Install Ready!</p>
-            <p class="text-slate-300 mt-0.5">Your browser supports installing this planner directly.</p>
-          </div>
-          <button onclick="triggerNativeInstall()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 shadow">
-            Install App Now
-          </button>
-        </div>
-
-        <!-- Step 1: Download Standalone HTML File -->
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-indigo-300 uppercase tracking-wider text-[11px]">Option A: Save Standalone File</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Works Offline</span>
-          </div>
-          <p class="text-slate-300 leading-relaxed">
-            Because you are currently viewing this inside a preview window, download the single HTML app file first or host it on any free static link (e.g., GitHub Pages / Netlify Drop) so your phone opens the planner directly in full-screen.
-          </p>
-          <button onclick="downloadStandaloneHTMLApp()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition">
-            <i class="ph-bold ph-file-html text-base"></i>
-            <span>Download Standalone App File (shift-planner.html)</span>
-          </button>
-        </div>
-
-        <!-- Step 2: iPhone / iPad Instructions -->
-        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2 text-white font-bold text-sm">
-            <i class="ph-fill ph-apple-logo text-slate-200 text-base"></i>
-            <span>iPhone &amp; iPad (Safari)</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-            <li>Open your Shift Planner page in <strong>Safari</strong>.</li>
-            <li>Tap the <strong>Share</strong> button <i class="ph-bold ph-export text-indigo-400"></i> at the bottom of the screen.</li>
-            <li>Scroll down and tap <strong>"Add to Home Screen"</strong> <i class="ph-bold ph-plus-square text-indigo-400"></i>.</li>
-            <li>Tap <strong>Add</strong> in the top-right corner. It will appear on your home screen with its own icon and remember all your booked holidays!</li>
-          </ol>
-        </div>
-
-        <!-- Step 3: Android Instructions -->
-        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2 text-white font-bold text-sm">
-            <i class="ph-fill ph-android-logo text-emerald-400 text-base"></i>
-            <span>Android (Chrome / Samsung Internet)</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-            <li>Open your Shift Planner in <strong>Chrome</strong>.</li>
-            <li>Tap the <strong>three-dot menu</strong> <i class="ph-bold ph-dots-three-vertical text-emerald-400"></i> in the top-right corner.</li>
-            <li>Select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</li>
-            <li>Confirm by tapping <strong>Add</strong>.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="mt-5 flex justify-end pt-3 border-t border-slate-800">
-        <button onclick="closeInstallModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">
-          Got It
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   
@@ -836,14 +800,16 @@
 
     // Default Anchor: Monday, November 2, 2026 as Week 1 (Mon-Wed Block)
     const defaultState = {
-      anchorMondayISO: '2026-11-02', // Guaranteed Monday of Week 1
+      anchorMondayISO: '2026-11-02', // Anchor start date
+      patternMode: '8week', // '8week' | 'custom'
+      customPattern: ['W','W','W','O','O','O','O'], // Repeating custom day sequence (W=Work, O=Off)
       shiftHours: '07:00 – 19:00',
       shiftStartTime: '07:00',
       alarmsEnabled: true,
       annualAllowance: 18,
       viewMode: 'month', // 'month' | 'quarter' | 'year'
-      currentYear: 2026,
-      currentMonth: 10, // 0-indexed (10 = November)
+      currentYear: new Date().getFullYear(),
+      currentMonth: new Date().getMonth(),
       // overrides keyed by 'YYYY-MM-DD': { status: 'holiday' | 'overtime' | 'sick' | 'swap_work' | 'swap_off', note: string }
       overrides: {
         '2026-11-16': { status: 'holiday', note: 'Autumn Break (10 Days Off!)' },
@@ -956,7 +922,23 @@
       const targetMs = isoToUTCNoon(isoStr);
       const diffDays = Math.round((targetMs - anchorMs) / 86400000);
 
-      // Mathematical modulo 56 that handles negative numbers cleanly
+      if (state.patternMode === 'custom' && Array.isArray(state.customPattern) && state.customPattern.length > 0) {
+        const len = state.customPattern.length;
+        const idx = ((diffDays % len) + len) % len;
+        const isBaseWorkDay = state.customPattern[idx] === 'W';
+        const cycleNum = Math.floor(idx / 7) + 1;
+        return {
+          cycleWeekNumber: cycleNum,
+          cycleWeekIndex: cycleNum - 1,
+          dayOfWeek: getDayOfWeekMonFirst(isoStr),
+          blockType: 'MON_WED',
+          blockLabel: 'Custom',
+          weekBadgeLabel: `Day ${idx + 1}/${len}`,
+          isBaseWorkDay
+        };
+      }
+
+      // Default 8-week (56-day) rotating pattern
       const dayInCycle = ((diffDays % 56) + 56) % 56;
       const cycleWeekIndex = Math.floor(dayInCycle / 7); // 0..7 (Week 1..8)
       const dayOfWeek = dayInCycle % 7; // 0=Mon .. 6=Sun
@@ -1227,7 +1209,7 @@
         badgeClasses = 'bg-slate-800/90 text-slate-400 font-medium';
       }
 
-      const todayRing = isToday ? 'ring-2 ring-indigo-400 ring-offset-1 ring-offset-slate-900' : '';
+      const todayRing = isToday ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 shadow-lg shadow-sky-500/30' : '';
       const selectedRing = isSelected ? 'multi-selected-ring' : '';
 
       if (isCompact) {
@@ -1946,109 +1928,6 @@
       }, 3200);
     }
 
-    /*************************************************************************
-     * PWA HOME SCREEN MANIFEST, ICON GENERATOR & INSTALL GUIDE
-     *************************************************************************/
-    let deferredInstallPrompt = null;
-
-    function setupPWAAssets() {
-      // Generate a crisp SVG App Icon for Home Screen & Favicon
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4f46e5"/>
-            <stop offset="50%" stop-color="#2563eb"/>
-            <stop offset="100%" stop-color="#10b981"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="115" fill="url(#g)"/>
-        <rect x="86" y="116" width="340" height="310" rx="42" fill="#0f172a"/>
-        <path d="M86 158a42 42 0 0 1 42-42h256a42 42 0 0 1 42 42v42H86v-42z" fill="#3b82f6"/>
-        <circle cx="170" cy="116" r="20" fill="#e2e8f0"/>
-        <circle cx="342" cy="116" r="20" fill="#e2e8f0"/>
-        <text x="256" y="345" font-family="Inter, Arial, sans-serif" font-size="135" font-weight="800" fill="#ffffff" text-anchor="middle">3/4</text>
-      </svg>`;
-
-      const iconDataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIcon);
-      const favEl = document.getElementById('appFavicon');
-      const touchEl = document.getElementById('appAppleTouchIcon');
-      if (favEl) favEl.href = iconDataUrl;
-      if (touchEl) touchEl.href = iconDataUrl;
-
-      // Create Web App Manifest dynamically
-      const manifest = {
-        name: '3-On 4-Off Shift & Holiday Planner',
-        short_name: 'Shift Planner',
-        description: '8-Week Rotating Mon-Wed / Thu-Sat Shift Schedule & Holiday Tracker',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#020617',
-        theme_color: '#0f172a',
-        icons: [
-          {
-            src: iconDataUrl,
-            sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      const manifestEl = document.getElementById('appManifest');
-      if (manifestEl) manifestEl.href = manifestUrl;
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const banner = document.getElementById('nativeInstallBanner');
-      if (banner) banner.classList.remove('hidden');
-    });
-
-    function openInstallModal() {
-      const m = document.getElementById('installAppModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeInstallModal() {
-      const m = document.getElementById('installAppModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    async function triggerNativeInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        showToast('Shift Planner installed to your device!', 'emerald');
-        closeInstallModal();
-      }
-      deferredInstallPrompt = null;
-    }
-
-    function downloadStandaloneHTMLApp() {
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'shift-planner-3on4off.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Standalone HTML app file downloaded!', 'emerald');
-    }
-
-    // Initialize Application on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      setupPWAAssets();
-      renderApp();
-    });
   
 
     /*************************************************************************
@@ -2273,6 +2152,147 @@
     window.addEventListener('DOMContentLoaded', () => {
       updateAlarmUI();
       syncShiftAlarms(false);
+    });
+
+
+    /*************************************************************************
+     * LIVE CLOCK, TODAY STATUS & CUSTOM SHIFT PATTERN BUILDER
+     *************************************************************************/
+    let draftCustomPattern = ['W','W','W','O','O','O','O'];
+
+    function updateLiveClock() {
+      const now = new Date();
+      const timeEl = document.getElementById('liveClockTime');
+      const dateEl = document.getElementById('liveClockDate');
+      const tzEl = document.getElementById('liveClockTimezone');
+      const pillEl = document.getElementById('todayShiftStatusPill');
+
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      if (tzEl) {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          tzEl.textContent = tz ? `Timezone: ${tz}` : 'Local Device Time';
+        } catch (e) {}
+      }
+      if (pillEl) {
+        const todayISO = toISODate(now.getFullYear(), now.getMonth(), now.getDate());
+        const info = getEffectiveDayDetails(todayISO);
+        if (['work', 'swap_work', 'overtime'].includes(info.effectiveType)) {
+          pillEl.textContent = info.effectiveType === 'overtime' ? 'Today: OVERTIME' : 'Today: WORK SHIFT';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-blue-500/20 text-blue-300 border-blue-500/40';
+        } else if (info.effectiveType === 'holiday') {
+          pillEl.textContent = 'Today: HOLIDAY';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-amber-500/20 text-amber-300 border-amber-500/40';
+        } else if (info.effectiveType === 'sick') {
+          pillEl.textContent = 'Today: SICK / ABSENCE';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else {
+          pillEl.textContent = 'Today: REST / OFF';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        }
+      }
+    }
+
+    function renderCustomPatternButtons() {
+      const container = document.getElementById('customPatternButtons');
+      if (!container) return;
+      container.innerHTML = draftCustomPattern.map((val, idx) => {
+        const isWork = val === 'W';
+        const cls = isWork
+          ? 'bg-blue-500 text-white border-blue-400'
+          : 'bg-slate-800 text-slate-300 border-slate-700';
+        return `<button type="button" onclick="toggleCustomPatternDay(${idx})" class="w-9 h-9 rounded-lg border font-extrabold text-xs flex flex-col items-center justify-center leading-none transition ${cls}">
+          <span>${val}</span>
+          <span class="text-[8px] opacity-75 mt-0.5">D${idx+1}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleCustomPatternDay(idx) {
+      draftCustomPattern[idx] = draftCustomPattern[idx] === 'W' ? 'O' : 'W';
+      renderCustomPatternButtons();
+    }
+
+    function addCustomPatternDay(val) {
+      if (draftCustomPattern.length >= 28) return;
+      draftCustomPattern.push(val);
+      renderCustomPatternButtons();
+    }
+
+    function removeLastCustomPatternDay() {
+      if (draftCustomPattern.length <= 2) return;
+      draftCustomPattern.pop();
+      renderCustomPatternButtons();
+    }
+
+    function applyCustomPreset(preset) {
+      const map = {
+        '3on4off': ['W','W','W','O','O','O','O'],
+        '4on4off': ['W','W','W','W','O','O','O','O'],
+        '2on2off': ['W','W','O','O'],
+        '5on2off': ['W','W','W','W','W','O','O']
+      };
+      if (map[preset]) {
+        draftCustomPattern = [...map[preset]];
+        renderCustomPatternButtons();
+      }
+    }
+
+    function togglePatternModeUI() {
+      const mode = document.getElementById('patternModeSelect')?.value || '8week';
+      const builder = document.getElementById('customPatternBuilder');
+      if (builder) {
+        if (mode === 'custom') builder.classList.remove('hidden');
+        else builder.classList.add('hidden');
+      }
+    }
+
+    // Wrap openAnchorModal and saveAnchorSettings
+    const _origOpenAnchorModal = openAnchorModal;
+    openAnchorModal = function() {
+      _origOpenAnchorModal();
+      const modeSel = document.getElementById('patternModeSelect');
+      if (modeSel) modeSel.value = state.patternMode || '8week';
+      draftCustomPattern = Array.isArray(state.customPattern) && state.customPattern.length > 0
+        ? [...state.customPattern]
+        : ['W','W','W','O','O','O','O'];
+      renderCustomPatternButtons();
+      togglePatternModeUI();
+    };
+
+    const _origSaveAnchorSettings = saveAnchorSettings;
+    saveAnchorSettings = function() {
+      const mode = document.getElementById('patternModeSelect')?.value || '8week';
+      state.patternMode = mode;
+      if (mode === 'custom') {
+        const pickedISO = document.getElementById('anchorDateInput').value;
+        const shiftHours = document.getElementById('shiftHoursInput').value.trim() || '07:00 – 19:00';
+        if (!pickedISO) {
+          showToast('Please select a valid start date.', 'amber');
+          return;
+        }
+        state.anchorMondayISO = pickedISO;
+        state.shiftHours = shiftHours;
+        state.customPattern = [...draftCustomPattern];
+        saveState();
+        closeAnchorModal();
+        renderApp();
+        updateLiveClock();
+        showToast(`Custom ${draftCustomPattern.length}-day shift pattern saved!`, 'emerald');
+      } else {
+        _origSaveAnchorSettings();
+        updateLiveClock();
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
     });
 
   </script>
