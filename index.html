@@ -332,4 +332,1967 @@
       <!-- Active 8-Week Rotation Card -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md">
         <div class="flex items-center justify-between mb-3">
-          <div class="flex items-cent
+          <div class="flex items-center gap-2">
+            <i class="ph-bold ph-arrows-clockwise text-indigo-400 text-lg"></i>
+            <h2 class="text-sm font-bold text-white">8-Week Shift Cycle</h2>
+          </div>
+          <button onclick="openAnchorModal()" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 underline">
+            Edit Anchor
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 mb-3 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Cycle Week 1 Anchor:</span>
+            <span id="sidebarAnchorDisplay" class="font-bold text-slate-200">Mon, 9 Nov 2026</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Shift Hours (Optional):</span>
+            <span id="sidebarShiftHoursDisplay" class="font-semibold text-indigo-300">18:00 – 06:00</span>
+          </div>
+        </div>
+
+        <!-- Visual 8-Week Mini Breakdown -->
+        <div class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/25">
+            <div class="flex items-center justify-between font-bold text-blue-300 mb-1">
+              <span>Weeks 1 – 4 (Block A)</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20">3 On / 4 Off</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold mt-1.5">
+              <span class="py-1 rounded bg-blue-600 text-white">M</span>
+              <span class="py-1 rounded bg-blue-600 text-white">T</span>
+              <span class="py-1 rounded bg-blue-600 text-white">W</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">T</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">F</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">S</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">S</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center text-slate-500 text-[11px] font-semibold items-center gap-1 py-0.5">
+            <i class="ph-bold ph-arrow-down"></i>
+            <span>7-Day Transition Break (Wed → Thu)</span>
+            <i class="ph-bold ph-arrow-down"></i>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/25">
+            <div class="flex items-center justify-between font-bold text-teal-300 mb-1">
+              <span>Weeks 5 – 8 (Block B)</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20">3 On / 4 Off</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold mt-1.5">
+              <span class="py-1 rounded bg-slate-800 text-slate-400">M</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">T</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">W</span>
+              <span class="py-1 rounded bg-teal-600 text-white">T</span>
+              <span class="py-1 rounded bg-teal-600 text-white">F</span>
+              <span class="py-1 rounded bg-teal-600 text-white">S</span>
+              <span class="py-1 rounded bg-slate-800 text-slate-400">S</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Date Holiday Manager Panel -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="ph-bold ph-palm-tree text-amber-400 text-lg"></i>
+            <h2 class="text-sm font-bold text-white">Booked Holidays &amp; Leaves</h2>
+          </div>
+          <span id="totalHolidayBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">9 Marked</span>
+        </div>
+
+        <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+          Book multiple holiday dates via a date range or click directly on the calendar with <strong>Multi-Select</strong>.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button onclick="openRangeHolidayModal()" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-calendar-plus"></i>
+            <span>Add Date Range</span>
+          </button>
+          <button onclick="toggleMultiSelectMode()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-hand-tap"></i>
+            <span>Pick on Grid</span>
+          </button>
+        </div>
+
+        <!-- Holiday Allowance Tracker -->
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 mb-4">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-slate-400 font-medium">Annual Shift Allowance (<span id="allowanceYearLabel">2027</span>)</span>
+            <div class="flex items-center gap-1">
+              <span id="allowanceUsedText" class="font-extrabold text-amber-400">2</span>
+              <span class="text-slate-500">/</span>
+              <input id="annualAllowanceInput" type="number" min="1" max="100" value="18" onchange="updateAnnualAllowance(this.value)" class="w-11 px-1 py-0.5 text-center rounded bg-slate-800 border border-slate-700 text-xs font-bold text-white" title="Edit your annual shift holiday entitlement">
+              <span class="text-[11px] text-slate-400">shifts</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="allowanceProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 11%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+            <span id="allowanceRemainingText">16 shifts remaining in 2027</span>
+            <span class="text-emerald-400 font-medium">3 shifts = 10 days off!</span>
+          </div>
+        </div>
+
+        <!-- Grouped Holiday List -->
+        <div id="holidayBookingsList" class="flex-1 overflow-y-auto space-y-2.5 max-h-[380px] pr-1">
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="jumpToISO('2026-11-16')" class="cursor-pointer flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <h4 class="text-xs font-bold text-white group-hover:text-amber-300 transition">Autumn Break (10 Days Off!)</h4>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">16 Nov 2026 – 18 Nov 2026</p>
+              </div>
+              <button onclick="removeHolidayGroup('%5B%222026-11-16%22%2C%222026-11-17%22%2C%222026-11-18%22%5D')" title="Remove this holiday booking" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition">
+                <i class="ph-bold ph-trash text-sm"></i>
+              </button>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+              <span class="text-emerald-400 font-semibold">3 work shifts used</span>
+              <span class="text-slate-500">3 days marked</span>
+            </div>
+          </div>
+        
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="jumpToISO('2026-12-24')" class="cursor-pointer flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <h4 class="text-xs font-bold text-white group-hover:text-amber-300 transition">Christmas Leave</h4>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">24 Dec 2026 – 26 Dec 2026</p>
+              </div>
+              <button onclick="removeHolidayGroup('%5B%222026-12-24%22%2C%222026-12-25%22%2C%222026-12-26%22%5D')" title="Remove this holiday booking" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition">
+                <i class="ph-bold ph-trash text-sm"></i>
+              </button>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+              <span class="text-emerald-400 font-semibold">3 work shifts used</span>
+              <span class="text-slate-500">3 days marked</span>
+            </div>
+          </div>
+        
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="jumpToISO('2026-12-31')" class="cursor-pointer flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <h4 class="text-xs font-bold text-white group-hover:text-amber-300 transition">Annual Leave</h4>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">31 Dec 2026 – 2 Jan 2027</p>
+              </div>
+              <button onclick="removeHolidayGroup('%5B%222026-12-31%22%2C%222027-01-01%22%2C%222027-01-02%22%5D')" title="Remove this holiday booking" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition">
+                <i class="ph-bold ph-trash text-sm"></i>
+              </button>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+              <span class="text-emerald-400 font-semibold">3 work shifts used</span>
+              <span class="text-slate-500">3 days marked</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clear All Overrides Footer -->
+        <div id="clearAllHolidaysWrap" class="pt-3 mt-3 border-t border-slate-800 flex justify-between items-center">
+          <span class="text-[11px] text-slate-400">Reset all custom dates?</span>
+          <button onclick="openConfirmClearModal()" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1">
+            <i class="ph-bold ph-trash"></i> Clear All
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL 1: Book Multiple Date Holiday Range -->
+  <div id="rangeHolidayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-5 shadow-2xl animate-fadeIn">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i class="ph-bold ph-airplane-tilt text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Mark Multiple Date Holidays</h3>
+            <p class="text-xs text-slate-400">Select a start and end date for your leave</p>
+          </div>
+        </div>
+        <button onclick="closeRangeHolidayModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Start Date</label>
+            <input id="rangeStartInput" type="date" onchange="updateRangePreview()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">End Date</label>
+            <input id="rangeEndInput" type="date" onchange="updateRangePreview()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Holiday Label / Note</label>
+          <input id="rangeNoteInput" type="text" placeholder="e.g. Summer Holiday, Tenerife, Bank Holiday..." value="Annual Leave" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">How should holidays be applied?</label>
+          <div class="space-y-2">
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="radio" name="rangeApplyMode" value="workdays_only" checked="" onchange="updateRangePreview()" class="mt-0.5 accent-emerald-500">
+              <div class="text-xs">
+                <span class="font-bold text-emerald-300 block">Scheduled Work Shifts Only (Recommended)</span>
+                <span class="text-slate-400">Only marks your actual scheduled workdays in this range as Holiday/PTO, keeping your normal 4 rest days intact.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="radio" name="rangeApplyMode" value="all_days" onchange="updateRangePreview()" class="mt-0.5 accent-amber-500">
+              <div class="text-xs">
+                <span class="font-bold text-amber-300 block">Entire Date Range (All Days)</span>
+                <span class="text-slate-400">Highlights every calendar day from start to end as away on holiday (still counts only actual work shifts toward PTO used).</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Calculation Preview Box -->
+        <div id="rangePreviewBox" class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs space-y-1">
+          <div class="flex justify-between">
+            <span class="text-slate-300">Total span selected:</span>
+            <span id="previewTotalDays" class="font-bold text-white">0 days</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-300">Scheduled work shifts covered:</span>
+            <span id="previewWorkShifts" class="font-extrabold text-emerald-400">0 shifts (PTO used)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-300">Natural rest days in range:</span>
+            <span id="previewRestDays" class="font-semibold text-slate-400">0 rest days</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeRangeHolidayModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+          Cancel
+        </button>
+        <button onclick="applyDateRangeHoliday()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center gap-1.5">
+          <i class="ph-bold ph-check"></i>
+          <span>Confirm &amp; Book Holidays</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Single Day Override & Details Modal -->
+  <div id="dayDetailModal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <span id="modalDayCycleBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">Cycle Week 8 of 8 • Thu–Sat Block</span>
+          <h3 id="modalDayTitle" class="text-base font-bold text-white mt-1">Sat, 2 Jan 2027</h3>
+        </div>
+        <button onclick="closeDayDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-400">Base Rotating Schedule:</span>
+          <span id="modalBaseScheduleText" class="font-bold text-emerald-400">Work Shift (Thu–Sat)</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Set Status / Override for This Date:</label>
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button onclick="selectSingleDayStatus('default')" id="statusBtn-default" class="p-2.5 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition">
+              <i class="ph-bold ph-arrows-clockwise text-slate-400 text-base"></i>
+              <span>Default Pattern</span>
+            </button>
+            <button onclick="selectSingleDayStatus('holiday')" id="statusBtn-holiday" class="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 flex items-center gap-2 transition ring-2 ring-indigo-400 scale-[1.02]">
+              <i class="ph-bold ph-palm-tree text-amber-400 text-base"></i>
+              <span>Holiday / PTO</span>
+            </button>
+            <button onclick="selectSingleDayStatus('overtime')" id="statusBtn-overtime" class="p-2.5 rounded-xl border border-purple-500/40 bg-purple-500/15 text-purple-300 hover:bg-purple-500/25 flex items-center gap-2 transition">
+              <i class="ph-bold ph-plus-circle text-purple-400 text-base"></i>
+              <span>Overtime Shift</span>
+            </button>
+            <button onclick="selectSingleDayStatus('sick')" id="statusBtn-sick" class="p-2.5 rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 flex items-center gap-2 transition">
+              <i class="ph-bold ph-first-aid text-rose-400 text-base"></i>
+              <span>Sick / Absence</span>
+            </button>
+            <button onclick="selectSingleDayStatus('swap_work')" id="statusBtn-swap_work" class="p-2.5 rounded-xl border border-sky-500/40 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 flex items-center gap-2 transition">
+              <i class="ph-bold ph-arrows-left-right text-sky-400 text-base"></i>
+              <span>Swap (Work)</span>
+            </button>
+            <button onclick="selectSingleDayStatus('swap_off')" id="statusBtn-swap_off" class="p-2.5 rounded-xl border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 transition">
+              <i class="ph-bold ph-coffee text-slate-400 text-base"></i>
+              <span>Swap (Rest Off)</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Custom Note / Label (Optional)</label>
+          <input id="modalDayNoteInput" type="text" placeholder="e.g. Dentist, Annual Leave, Shift cover..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
+        <button onclick="quickJumpRangeFromDay()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+          <i class="ph-bold ph-calendar-plus"></i> Start Holiday Range Here
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeDayDetailModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+            Cancel
+          </button>
+          <button onclick="saveSingleDayModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/25">
+            Save Day
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Configure 8-Week Cycle Anchor Start Date -->
+  <div id="anchorModal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <i class="ph-bold ph-sliders-horizontal text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">8-Week Cycle Pattern Setup</h3>
+            <p class="text-xs text-slate-400">Align the rotation to your exact start week</p>
+          </div>
+        </div>
+        <button onclick="closeAnchorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-xs">
+        <!-- Pattern Type Switcher -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Shift Pattern Mode</label>
+          <select id="patternModeSelect" onchange="togglePatternModeUI()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="8week">8-Week Rotating (4w Mon–Wed / 4w Thu–Sat)</option>
+            <option value="custom">Custom Repeating Pattern (Any On/Off Cycle)</option>
+          </select>
+        </div>
+
+        <!-- Custom Pattern Builder (shown when Custom mode selected) -->
+        <div id="customPatternBuilder" class="hidden p-3 rounded-xl bg-slate-950 border border-indigo-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-300">Custom Cycle Sequence</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="applyCustomPreset('3on4off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">3/4</button>
+              <button type="button" onclick="applyCustomPreset('4on4off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">4/4</button>
+              <button type="button" onclick="applyCustomPreset('2on2off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">2/2</button>
+              <button type="button" onclick="applyCustomPreset('5on2off')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">5/2</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Tap any day button to toggle <strong>W</strong> (Work) / <strong>O</strong> (Off). Repeats from your start date.</p>
+          <div id="customPatternButtons" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="addCustomPatternDay('W')" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-[11px] font-bold">+ Work Day</button>
+            <button type="button" onclick="addCustomPatternDay('O')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-bold">+ Off Day</button>
+            <button type="button" onclick="removeLastCustomPatternDay()" class="ml-auto px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-bold">- Remove</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 leading-relaxed">
+          Your pattern repeats every <strong>8 weeks (56 days)</strong>:
+          <ul class="list-disc list-inside mt-1 space-y-0.5 text-slate-400">
+            <li><strong class="text-blue-400">Weeks 1 – 4:</strong> Work Mon, Tue, Wed (Off Thu–Sun)</li>
+            <li><strong class="text-teal-400">Weeks 5 – 8:</strong> Work Thu, Fri, Sat (Off Sun–Wed)</li>
+          </ul>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-200 mb-1">Pick a Reference Date (Any Monday in a Week):</label>
+          <input id="anchorDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500">
+          <p class="text-[11px] text-slate-400 mt-1">If you select a date mid-week, we will automatically snap it to the Monday of that week.</p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-200 mb-1">Which Cycle Week is that Selected Week?</label>
+          <select id="anchorWeekOffsetSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <option value="0">Week 1 (1st week of Mon–Wed block)</option>
+            <option value="1">Week 2 (2nd week of Mon–Wed block)</option>
+            <option value="2">Week 3 (3rd week of Mon–Wed block)</option>
+            <option value="3">Week 4 (4th week of Mon–Wed block)</option>
+            <option value="4">Week 5 (1st week of Thu–Sat block)</option>
+            <option value="5">Week 6 (2nd week of Thu–Sat block)</option>
+            <option value="6">Week 7 (3rd week of Thu–Sat block)</option>
+            <option value="7">Week 8 (4th week of Thu–Sat block)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-200 mb-1">Shift Times Label (for Display &amp; .ICS Export):</label>
+          <input id="shiftHoursInput" type="text" value="07:00 – 19:00" placeholder="e.g. 07:00 - 19:00 or Day Shift" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500">
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeAnchorModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+          Cancel
+        </button>
+        <button onclick="saveAnchorSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/25">
+          Apply Rotation Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Confirm Clear All Overrides -->
+  <div id="confirmClearModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
+          <i class="ph-bold ph-warning-circle text-xl"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Clear All Booked Holidays?</h3>
+          <p class="text-xs text-slate-400">This will reset all custom holidays &amp; overrides.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button onclick="closeConfirmClearModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+          Cancel
+        </button>
+        <button onclick="confirmClearAllOverrides()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  
+  <script>
+    /*************************************************************************
+     * STATE & PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY = 'shift_planner_3on4off_v1';
+
+    // Default Anchor: Monday, November 2, 2026 as Week 1 (Mon-Wed Block)
+    const defaultState = {
+      anchorMondayISO: '2026-11-02', // Anchor start date
+      patternMode: '8week', // '8week' | 'custom'
+      customPattern: ['W','W','W','O','O','O','O'], // Repeating custom day sequence (W=Work, O=Off)
+      shiftHours: '07:00 – 19:00',
+      shiftStartTime: '07:00',
+      alarmsEnabled: true,
+      annualAllowance: 18,
+      viewMode: 'month', // 'month' | 'quarter' | 'year'
+      currentYear: new Date().getFullYear(),
+      currentMonth: new Date().getMonth(),
+      // overrides keyed by 'YYYY-MM-DD': { status: 'holiday' | 'overtime' | 'sick' | 'swap_work' | 'swap_off', note: string }
+      overrides: {
+        '2026-11-16': { status: 'holiday', note: 'Autumn Break (10 Days Off!)' },
+        '2026-11-17': { status: 'holiday', note: 'Autumn Break (10 Days Off!)' },
+        '2026-11-18': { status: 'holiday', note: 'Autumn Break (10 Days Off!)' },
+        '2026-12-24': { status: 'holiday', note: 'Christmas Leave' },
+        '2026-12-25': { status: 'holiday', note: 'Christmas Leave' },
+        '2026-12-26': { status: 'holiday', note: 'Christmas Leave' }
+      }
+    };
+
+    let state = loadState();
+    let multiSelectMode = false;
+    let selectedDatesSet = new Set();
+    let activeModalDateISO = null;
+    let activeModalSelectedStatus = 'default';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        const nowInit = new Date();
+        return {
+          ...defaultState,
+          ...parsed,
+          currentYear: nowInit.getFullYear(),
+          currentMonth: nowInit.getMonth(),
+          overrides: parsed.overrides || {}
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save schedule to localStorage', e);
+      }
+    }
+
+    /*************************************************************************
+     * DATE UTILITIES (Pure UTC Noon math to avoid DST off-by-one bugs)
+     *************************************************************************/
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const SHORT_MONTH_NAMES = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    const DAY_NAMES_MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    function toISODate(year, month0, day) {
+      const m = String(month0 + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function parseISODate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return { year: y, month0: m - 1, day: d };
+    }
+
+    function isoToUTCNoon(isoStr) {
+      const { year, month0, day } = parseISODate(isoStr);
+      return Date.UTC(year, month0, day, 12, 0, 0);
+    }
+
+    function utcNoonToISO(utcMs) {
+      const dt = new Date(utcMs);
+      return toISODate(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+    }
+
+    // Returns 0 = Monday ... 6 = Sunday
+    function getDayOfWeekMonFirst(isoStr) {
+      const dt = new Date(isoToUTCNoon(isoStr));
+      const jsDay = dt.getUTCDay(); // 0=Sun, 1=Mon...
+      return (jsDay + 6) % 7;
+    }
+
+    // Snaps any ISO date string to the Monday of that same week
+    function getMondayOfISOWeek(isoStr) {
+      const dow = getDayOfWeekMonFirst(isoStr);
+      const ms = isoToUTCNoon(isoStr) - dow * 86400000;
+      return utcNoonToISO(ms);
+    }
+
+    function addDaysISO(isoStr, days) {
+      const ms = isoToUTCNoon(isoStr) + days * 86400000;
+      return utcNoonToISO(ms);
+    }
+
+    function formatDisplayDate(isoStr, includeWeekday = true) {
+      const { year, month0, day } = parseISODate(isoStr);
+      const dow = DAY_NAMES_MON_FIRST[getDayOfWeekMonFirst(isoStr)];
+      if (includeWeekday) {
+        return `${dow}, ${day} ${SHORT_MONTH_NAMES[month0]} ${year}`;
+      }
+      return `${day} ${SHORT_MONTH_NAMES[month0]} ${year}`;
+    }
+
+    /*************************************************************************
+     * 8-WEEK ROTATING SHIFT PATTERN ENGINE
+     * Weeks 1-4 (cycleWeekIndex 0..3): Work Mon(0), Tue(1), Wed(2)
+     * Weeks 5-8 (cycleWeekIndex 4..7): Work Thu(3), Fri(4), Sat(5)
+     *************************************************************************/
+    function getBaseShiftInfo(isoStr) {
+      const anchorMs = isoToUTCNoon(state.anchorMondayISO);
+      const targetMs = isoToUTCNoon(isoStr);
+      const diffDays = Math.round((targetMs - anchorMs) / 86400000);
+
+      if (state.patternMode === 'custom' && Array.isArray(state.customPattern) && state.customPattern.length > 0) {
+        const len = state.customPattern.length;
+        const idx = ((diffDays % len) + len) % len;
+        const isBaseWorkDay = state.customPattern[idx] === 'W';
+        const cycleNum = Math.floor(idx / 7) + 1;
+        return {
+          cycleWeekNumber: cycleNum,
+          cycleWeekIndex: cycleNum - 1,
+          dayOfWeek: getDayOfWeekMonFirst(isoStr),
+          blockType: 'MON_WED',
+          blockLabel: 'Custom',
+          weekBadgeLabel: `Day ${idx + 1}/${len}`,
+          isBaseWorkDay
+        };
+      }
+
+      // Default 8-week (56-day) rotating pattern
+      const dayInCycle = ((diffDays % 56) + 56) % 56;
+      const cycleWeekIndex = Math.floor(dayInCycle / 7); // 0..7 (Week 1..8)
+      const dayOfWeek = dayInCycle % 7; // 0=Mon .. 6=Sun
+
+      const isMonWedBlock = cycleWeekIndex < 4;
+      let isBaseWorkDay = false;
+      if (isMonWedBlock) {
+        isBaseWorkDay = dayOfWeek >= 0 && dayOfWeek <= 2; // Mon, Tue, Wed
+      } else {
+        isBaseWorkDay = dayOfWeek >= 3 && dayOfWeek <= 5; // Thu, Fri, Sat
+      }
+
+      return {
+        cycleWeekNumber: cycleWeekIndex + 1, // 1..8
+        cycleWeekIndex,
+        dayOfWeek,
+        blockType: isMonWedBlock ? 'MON_WED' : 'THU_SAT',
+        blockLabel: isMonWedBlock ? 'Mon–Wed' : 'Thu–Sat',
+        weekBadgeLabel: `W${cycleWeekIndex + 1}: ${isMonWedBlock ? 'Mon–Wed' : 'Thu–Sat'}`,
+        isBaseWorkDay
+      };
+    }
+
+    // Combines base 8-week schedule + any user override for a given ISO date
+    function getEffectiveDayDetails(isoStr) {
+      const base = getBaseShiftInfo(isoStr);
+      const override = state.overrides[isoStr] || null;
+      const overrideStatus = override ? override.status : 'default';
+      const note = override ? (override.note || '') : '';
+
+      // Determine final effective working state & category
+      let effectiveType = base.isBaseWorkDay ? 'work' : 'rest';
+      let isPTOUsed = false;
+      let isHolidayVisual = false;
+      let isOvertime = false;
+      let isSick = false;
+      let isActualWorked = base.isBaseWorkDay;
+
+      if (overrideStatus === 'holiday') {
+        isHolidayVisual = true;
+        isActualWorked = false;
+        if (base.isBaseWorkDay) {
+          isPTOUsed = true;
+        }
+        effectiveType = 'holiday';
+      } else if (overrideStatus === 'overtime') {
+        isOvertime = true;
+        isActualWorked = true;
+        effectiveType = 'overtime';
+      } else if (overrideStatus === 'sick') {
+        isSick = true;
+        isActualWorked = false;
+        effectiveType = 'sick';
+      } else if (overrideStatus === 'swap_work') {
+        isActualWorked = true;
+        effectiveType = 'swap_work';
+      } else if (overrideStatus === 'swap_off') {
+        isActualWorked = false;
+        effectiveType = 'swap_off';
+      }
+
+      return {
+        isoStr,
+        ...base,
+        overrideStatus,
+        note,
+        effectiveType,
+        isPTOUsed,
+        isHolidayVisual,
+        isOvertime,
+        isSick,
+        isActualWorked
+      };
+    }
+
+    /*************************************************************************
+     * CALENDAR RENDERING (Month, Quarter, Year Views)
+     *************************************************************************/
+    function renderApp() {
+      updateHeaderControls();
+      renderCalendarViews();
+      updateVisibleStatistics();
+      renderSidebarSummary();
+      updateMultiSelectUI();
+    }
+
+    function updateHeaderControls() {
+      const labelEl = document.getElementById('currentPeriodLabel');
+      if (state.viewMode === 'month') {
+        labelEl.textContent = `${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`;
+      } else if (state.viewMode === 'quarter') {
+        const startM = SHORT_MONTH_NAMES[state.currentMonth];
+        const endDate = new Date(Date.UTC(state.currentYear, state.currentMonth + 2, 1));
+        const endM = SHORT_MONTH_NAMES[endDate.getUTCMonth()];
+        const endY = endDate.getUTCFullYear();
+        labelEl.textContent = `${startM} – ${endM} ${endY}`;
+      } else {
+        labelEl.textContent = `Full Year ${state.currentYear}`;
+      }
+
+      ['month', 'quarter', 'year'].forEach(mode => {
+        const btn = document.getElementById(`viewBtn-${mode}`);
+        if (state.viewMode === mode) {
+          btn.className = 'px-3 py-1.5 rounded-lg transition bg-indigo-600 text-white shadow font-bold';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white';
+        }
+      });
+    }
+
+    function getVisibleMonthsList() {
+      const list = [];
+      const count = state.viewMode === 'month' ? 1 : (state.viewMode === 'quarter' ? 3 : 12);
+      const startMonth = state.viewMode === 'year' ? 0 : state.currentMonth;
+      const startYear = state.currentYear;
+
+      for (let i = 0; i < count; i++) {
+        const d = new Date(Date.UTC(startYear, startMonth + i, 1));
+        list.push({ year: d.getUTCFullYear(), month0: d.getUTCMonth() });
+      }
+      return list;
+    }
+
+    function renderCalendarViews() {
+      const container = document.getElementById('calendarViewContainer');
+      const months = getVisibleMonthsList();
+      const isCompact = state.viewMode !== 'month';
+
+      let gridWrapperClass = 'grid grid-cols-1 gap-6';
+      if (state.viewMode === 'quarter') {
+        gridWrapperClass = 'grid grid-cols-1 lg:grid-cols-3 gap-5';
+      } else if (state.viewMode === 'year') {
+        gridWrapperClass = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+      }
+
+      const nowForToday = new Date();
+      const todayISO = toISODate(nowForToday.getFullYear(), nowForToday.getMonth(), nowForToday.getDate());
+
+      const monthsHTML = months.map(({ year, month0 }) => {
+        return buildSingleMonthHTML(year, month0, isCompact, todayISO);
+      }).join('');
+
+      container.innerHTML = `<div class="${gridWrapperClass}">${monthsHTML}</div>`;
+    }
+
+    function buildSingleMonthHTML(year, month0, isCompact, todayISO) {
+      const firstDayISO = toISODate(year, month0, 1);
+      const daysInMonth = new Date(Date.UTC(year, month0 + 1, 0)).getUTCDate();
+      const startOffset = getDayOfWeekMonFirst(firstDayISO); // 0..6
+
+      // Build rows of weeks (each row has Monday..Sunday + a Week Cycle Badge column)
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+      const weeksCount = totalCells / 7;
+
+      let rowsHTML = '';
+      for (let w = 0; w < weeksCount; w++) {
+        // Find the Monday of this calendar row to determine its 8-week cycle badge
+        const rowFirstCellIndex = w * 7;
+        const dayOffsetFromMonthFirst = rowFirstCellIndex - startOffset;
+        const rowMondayISO = addDaysISO(firstDayISO, dayOffsetFromMonthFirst);
+        const rowShiftInfo = getBaseShiftInfo(rowMondayISO);
+
+        const isMonWed = rowShiftInfo.blockType === 'MON_WED';
+        const badgeBg = isMonWed
+          ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+          : 'bg-teal-500/15 text-teal-300 border-teal-500/30';
+
+        let daysCellsHTML = '';
+        for (let d = 0; d < 7; d++) {
+          const cellIndex = w * 7 + d;
+          const dayNum = cellIndex - startOffset + 1;
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            daysCellsHTML += `<div class="${isCompact ? 'h-12' : 'h-24 sm:h-28'} rounded-xl bg-slate-950/35 border border-slate-900/50"></div>`;
+          } else {
+            const isoStr = toISODate(year, month0, dayNum);
+            daysCellsHTML += buildDayCellHTML(isoStr, dayNum, isCompact, todayISO);
+          }
+        }
+
+        rowsHTML += `
+          <div class="grid grid-cols-8 gap-1.5 sm:gap-2 items-stretch">
+            <!-- Week Rotation Cycle Badge Column -->
+            <div class="flex flex-col items-center justify-center rounded-xl border px-1 py-1 text-center ${badgeBg}">
+              <span class="text-[10px] sm:text-xs font-extrabold tracking-tight">W${rowShiftInfo.cycleWeekNumber}</span>
+              <span class="text-[9px] sm:text-[10px] font-medium opacity-90 leading-tight">${rowShiftInfo.blockLabel}</span>
+            </div>
+            ${daysCellsHTML}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-md flex flex-col">
+          <!-- Month Card Header -->
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/80">
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span>${MONTH_NAMES[month0]} ${year}</span>
+            </h3>
+            <span class="text-[11px] font-medium text-slate-400">Mon–Sun UK Grid</span>
+          </div>
+
+          <!-- Days of Week Header -->
+          <div class="grid grid-cols-8 gap-1.5 sm:gap-2 mb-2 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 py-1">Cycle</div>
+            ${DAY_NAMES_MON_FIRST.map((dayName, idx) => `
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider py-1 ${idx >= 5 ? 'text-slate-400' : 'text-slate-300'}">
+                ${isCompact ? dayName.slice(0, 2) : dayName}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Week Rows -->
+          <div class="space-y-1.5 sm:space-y-2 flex-1">
+            ${rowsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDayCellHTML(isoStr, dayNum, isCompact, todayISO) {
+      const info = getEffectiveDayDetails(isoStr);
+      const isSelected = selectedDatesSet.has(isoStr);
+      const isToday = isoStr === todayISO;
+
+      // Determine styling based on effectiveType & blockType
+      let cellClasses = '';
+      let badgeText = '';
+      let badgeClasses = '';
+      let iconHTML = '';
+
+      if (info.effectiveType === 'holiday') {
+        cellClasses = 'bg-gradient-to-br from-amber-500/25 via-amber-500/15 to-emerald-500/15 border-amber-400/60 text-amber-100';
+        badgeText = info.isPTOUsed ? 'HOLIDAY (PTO)' : 'HOLIDAY';
+        badgeClasses = 'bg-amber-400 text-slate-950 font-extrabold';
+        iconHTML = '<i class="ph-fill ph-palm-tree text-amber-400 text-sm sm:text-base"></i>';
+      } else if (info.effectiveType === 'overtime') {
+        cellClasses = 'bg-purple-500/20 border-purple-500/50 text-purple-100';
+        badgeText = 'OVERTIME';
+        badgeClasses = 'bg-purple-500 text-white font-bold';
+        iconHTML = '<i class="ph-bold ph-plus-circle text-purple-300 text-sm"></i>';
+      } else if (info.effectiveType === 'sick') {
+        cellClasses = 'bg-rose-500/20 border-rose-500/50 text-rose-100';
+        badgeText = 'SICK / ABS';
+        badgeClasses = 'bg-rose-500 text-white font-bold';
+        iconHTML = '<i class="ph-bold ph-first-aid text-rose-300 text-sm"></i>';
+      } else if (info.effectiveType === 'swap_work') {
+        cellClasses = 'bg-sky-500/20 border-sky-500/50 text-sky-100';
+        badgeText = 'SWAP ON';
+        badgeClasses = 'bg-sky-500 text-slate-950 font-bold';
+        iconHTML = '<i class="ph-bold ph-arrows-left-right text-sky-300 text-sm"></i>';
+      } else if (info.effectiveType === 'swap_off') {
+        cellClasses = 'bg-slate-800/80 border-slate-600 border-dashed text-slate-300';
+        badgeText = 'SWAP OFF';
+        badgeClasses = 'bg-slate-700 text-slate-300 font-semibold';
+      } else if (info.effectiveType === 'work') {
+        if (info.blockType === 'MON_WED') {
+          cellClasses = 'bg-blue-600/20 hover:bg-blue-600/30 border-blue-500/50 text-blue-100 shadow-sm';
+          badgeText = 'WORK';
+          badgeClasses = 'bg-blue-500 text-white font-bold';
+        } else {
+          cellClasses = 'bg-teal-600/20 hover:bg-teal-600/30 border-teal-500/50 text-teal-100 shadow-sm';
+          badgeText = 'WORK';
+          badgeClasses = 'bg-teal-500 text-slate-950 font-extrabold';
+        }
+      } else {
+        // Default 4-Off Rest Day
+        cellClasses = 'bg-slate-950/70 hover:bg-slate-800/70 border-slate-800/90 text-slate-400';
+        badgeText = 'OFF';
+        badgeClasses = 'bg-slate-800/90 text-slate-400 font-medium';
+      }
+
+      const todayRing = isToday ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 shadow-lg shadow-sky-500/30' : '';
+      const selectedRing = isSelected ? 'multi-selected-ring' : '';
+
+      if (isCompact) {
+        // Compact Cell for 3-Month & 12-Month views
+        return `
+          <div onclick="handleDayCellClick('${isoStr}')"
+               title="${formatDisplayDate(isoStr)} — ${badgeText}${info.note ? ' (' + info.note + ')' : ''}"
+               class="day-cell h-12 rounded-xl border p-1 flex flex-col justify-between cursor-pointer relative ${cellClasses} ${todayRing} ${selectedRing}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold leading-none">${dayNum}</span>
+              ${info.isHolidayVisual ? '<i class="ph-fill ph-palm-tree text-amber-400 text-[11px]"></i>' : ''}
+            </div>
+            <div class="text-[9px] font-bold truncate px-1 py-0.5 rounded text-center ${badgeClasses}">
+              ${info.effectiveType === 'holiday' ? 'HOL' : badgeText}
+            </div>
+          </div>
+        `;
+      }
+
+      // Full Detailed Cell for 1-Month View
+      return `
+        <div onclick="handleDayCellClick('${isoStr}')"
+             class="day-cell h-24 sm:h-28 rounded-xl border p-1.5 sm:p-2.5 flex flex-col justify-between cursor-pointer relative overflow-hidden ${cellClasses} ${todayRing} ${selectedRing}">
+          
+          <!-- Top Row: Date Number + Icons -->
+          <div class="flex items-start justify-between gap-1">
+            <div class="flex items-center gap-1">
+              <span class="text-xs sm:text-sm font-extrabold leading-none ${isToday ? 'bg-indigo-500 text-white px-1.5 py-0.5 rounded-md' : ''}">
+                ${dayNum}
+              </span>
+              ${isToday ? '<span class="hidden sm:inline text-[9px] font-bold uppercase text-indigo-300">Today</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1">
+              ${iconHTML}
+              ${isSelected ? '<i class="ph-fill ph-check-circle text-amber-400 text-sm"></i>' : ''}
+            </div>
+          </div>
+
+          <!-- Middle Row: Note or Shift Hours -->
+          <div class="my-auto overflow-hidden">
+            ${info.note ? `
+              <p class="text-[10px] sm:text-[11px] font-semibold leading-tight line-clamp-2 ${info.isHolidayVisual ? 'text-amber-200' : 'text-white'}">
+                ${escapeHTML(info.note)}
+              </p>
+            ` : (info.isActualWorked ? `
+              <p class="hidden sm:block text-[10px] opacity-75 truncate font-medium">
+                ${escapeHTML(state.shiftHours)}
+              </p>
+            ` : '')}
+          </div>
+
+          <!-- Bottom Pill Badge -->
+          <div class="flex items-center justify-between gap-1 mt-1">
+            <span class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md tracking-tight truncate w-full text-center ${badgeClasses}">
+              ${badgeText}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * INTERACTION: SINGLE CLICK vs MULTI-SELECT HOLIDAY MODE
+     *************************************************************************/
+    function handleDayCellClick(isoStr) {
+      if (multiSelectMode) {
+        if (selectedDatesSet.has(isoStr)) {
+          selectedDatesSet.delete(isoStr);
+        } else {
+          selectedDatesSet.add(isoStr);
+        }
+        renderCalendarViews();
+        updateMultiSelectUI();
+      } else {
+        openDayDetailModal(isoStr);
+      }
+    }
+
+    function toggleMultiSelectMode() {
+      multiSelectMode = !multiSelectMode;
+      if (!multiSelectMode) {
+        selectedDatesSet.clear();
+      }
+      renderApp();
+    }
+
+    function clearMultiSelection() {
+      selectedDatesSet.clear();
+      renderCalendarViews();
+      updateMultiSelectUI();
+    }
+
+    function updateMultiSelectUI() {
+      const bar = document.getElementById('multiSelectBar');
+      const toggleBtn = document.getElementById('multiSelectToggleBtn');
+      const toggleText = document.getElementById('multiSelectToggleText');
+      const countBadge = document.getElementById('multiSelectCountBadge');
+
+      if (multiSelectMode) {
+        bar.classList.remove('hidden');
+        toggleBtn.className = 'flex-1 sm:flex-initial justify-center px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-2 bg-amber-400 text-slate-950 border-amber-300 shadow-lg shadow-amber-500/20';
+        toggleText.textContent = `Multi-Select (${selectedDatesSet.size})`;
+        countBadge.textContent = `${selectedDatesSet.size} selected`;
+      } else {
+        bar.classList.add('hidden');
+        toggleBtn.className = 'flex-1 sm:flex-initial justify-center px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/40';
+        toggleText.textContent = 'Multi-Select Holidays';
+      }
+    }
+
+    function applyMultiSelectAction(actionType) {
+      if (selectedDatesSet.size === 0) {
+        showToast('Click one or more dates on the calendar first.', 'amber');
+        return;
+      }
+
+      const noteInput = document.getElementById('multiSelectQuickNote').value.trim() || 'Annual Leave';
+      let countApplied = 0;
+
+      selectedDatesSet.forEach(isoStr => {
+        if (actionType === 'clear') {
+          if (state.overrides[isoStr]) {
+            delete state.overrides[isoStr];
+            countApplied++;
+          }
+        } else if (actionType === 'holiday') {
+          state.overrides[isoStr] = { status: 'holiday', note: noteInput };
+          countApplied++;
+        } else if (actionType === 'workOnlyHoliday') {
+          const base = getBaseShiftInfo(isoStr);
+          if (base.isBaseWorkDay) {
+            state.overrides[isoStr] = { status: 'holiday', note: noteInput };
+            countApplied++;
+          }
+        }
+      });
+
+      selectedDatesSet.clear();
+      saveState();
+      renderApp();
+
+      if (actionType === 'clear') {
+        showToast(`Cleared overrides on ${countApplied} date(s).`, 'indigo');
+      } else {
+        showToast(`Marked ${countApplied} date(s) as Holiday!`, 'emerald');
+      }
+    }
+
+    /*************************************************************************
+     * MULTI-DATE RANGE HOLIDAY MODAL
+     *************************************************************************/
+    function openRangeHolidayModal(prefillStartISO = null) {
+      const modal = document.getElementById('rangeHolidayModal');
+      const startInput = document.getElementById('rangeStartInput');
+      const endInput = document.getElementById('rangeEndInput');
+
+      if (prefillStartISO) {
+        startInput.value = prefillStartISO;
+        endInput.value = addDaysISO(prefillStartISO, 2);
+      } else if (!startInput.value) {
+        // Default to first Monday of currently viewed month
+        const firstISO = toISODate(state.currentYear, state.currentMonth, 1);
+        startInput.value = firstISO;
+        endInput.value = addDaysISO(firstISO, 6);
+      }
+
+      updateRangePreview();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRangeHolidayModal() {
+      const modal = document.getElementById('rangeHolidayModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateRangePreview() {
+      const startISO = document.getElementById('rangeStartInput').value;
+      const endISO = document.getElementById('rangeEndInput').value;
+      if (!startISO || !endISO) return;
+
+      const startMs = isoToUTCNoon(startISO);
+      const endMs = isoToUTCNoon(endISO);
+      if (endMs < startMs) {
+        document.getElementById('previewTotalDays').textContent = 'Invalid range (End < Start)';
+        document.getElementById('previewWorkShifts').textContent = '0 shifts';
+        document.getElementById('previewRestDays').textContent = '0 rest days';
+        return;
+      }
+
+      const spanDays = Math.round((endMs - startMs) / 86400000) + 1;
+      let workShifts = 0;
+      let restDays = 0;
+
+      for (let i = 0; i < spanDays; i++) {
+        const curISO = addDaysISO(startISO, i);
+        const base = getBaseShiftInfo(curISO);
+        if (base.isBaseWorkDay) workShifts++;
+        else restDays++;
+      }
+
+      document.getElementById('previewTotalDays').textContent = `${spanDays} calendar day${spanDays === 1 ? '' : 's'}`;
+      document.getElementById('previewWorkShifts').textContent = `${workShifts} shift${workShifts === 1 ? '' : 's'} (PTO used)`;
+      document.getElementById('previewRestDays').textContent = `${restDays} scheduled rest day${restDays === 1 ? '' : 's'}`;
+    }
+
+    function applyDateRangeHoliday() {
+      const startISO = document.getElementById('rangeStartInput').value;
+      const endISO = document.getElementById('rangeEndInput').value;
+      const note = document.getElementById('rangeNoteInput').value.trim() || 'Annual Leave';
+      const modeEl = document.querySelector('input[name="rangeApplyMode"]:checked');
+      const applyMode = modeEl ? modeEl.value : 'workdays_only';
+
+      if (!startISO || !endISO) {
+        showToast('Please select both a start and end date.', 'amber');
+        return;
+      }
+
+      const startMs = isoToUTCNoon(startISO);
+      const endMs = isoToUTCNoon(endISO);
+      if (endMs < startMs) {
+        showToast('End date must be on or after the start date.', 'amber');
+        return;
+      }
+
+      const spanDays = Math.round((endMs - startMs) / 86400000) + 1;
+      if (spanDays > 366) {
+        showToast('Please select a date range of up to 1 year at a time.', 'amber');
+        return;
+      }
+
+      let markedCount = 0;
+      let shiftsSaved = 0;
+
+      for (let i = 0; i < spanDays; i++) {
+        const curISO = addDaysISO(startISO, i);
+        const base = getBaseShiftInfo(curISO);
+        if (applyMode === 'workdays_only') {
+          if (base.isBaseWorkDay) {
+            state.overrides[curISO] = { status: 'holiday', note };
+            markedCount++;
+            shiftsSaved++;
+          }
+        } else {
+          state.overrides[curISO] = { status: 'holiday', note };
+          markedCount++;
+          if (base.isBaseWorkDay) shiftsSaved++;
+        }
+      }
+
+      saveState();
+      closeRangeHolidayModal();
+      renderApp();
+      showToast(`Booked "${note}": ${shiftsSaved} work shift(s) marked as Holiday!`, 'emerald');
+    }
+
+    /*************************************************************************
+     * SINGLE DAY DETAIL / OVERRIDE MODAL
+     *************************************************************************/
+    function openDayDetailModal(isoStr) {
+      activeModalDateISO = isoStr;
+      const info = getEffectiveDayDetails(isoStr);
+
+      document.getElementById('modalDayTitle').textContent = formatDisplayDate(isoStr, true);
+      const badgeEl = document.getElementById('modalDayCycleBadge');
+      badgeEl.textContent = `Cycle Week ${info.cycleWeekNumber} of 8 • ${info.blockLabel} Block`;
+      badgeEl.className = info.blockType === 'MON_WED'
+        ? 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30'
+        : 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30';
+
+      const baseTextEl = document.getElementById('modalBaseScheduleText');
+      if (info.isBaseWorkDay) {
+        baseTextEl.textContent = `Work Shift (${info.blockLabel})`;
+        baseTextEl.className = 'font-bold text-emerald-400';
+      } else {
+        baseTextEl.textContent = 'Scheduled Rest Day (4-Off)';
+        baseTextEl.className = 'font-semibold text-slate-400';
+      }
+
+      document.getElementById('modalDayNoteInput').value = info.note || '';
+      selectSingleDayStatus(info.overrideStatus || 'default');
+
+      const modal = document.getElementById('dayDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectSingleDayStatus(status) {
+      activeModalSelectedStatus = status;
+      const statuses = ['default', 'holiday', 'overtime', 'sick', 'swap_work', 'swap_off'];
+      statuses.forEach(s => {
+        const btn = document.getElementById(`statusBtn-${s}`);
+        if (!btn) return;
+        if (s === status) {
+          btn.classList.add('ring-2', 'ring-indigo-400', 'scale-[1.02]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-indigo-400', 'scale-[1.02]');
+        }
+      });
+    }
+
+    function saveSingleDayModal() {
+      if (!activeModalDateISO) return;
+      const note = document.getElementById('modalDayNoteInput').value.trim();
+
+      if (activeModalSelectedStatus === 'default' && !note) {
+        delete state.overrides[activeModalDateISO];
+      } else {
+        state.overrides[activeModalDateISO] = {
+          status: activeModalSelectedStatus,
+          note: note || (activeModalSelectedStatus === 'holiday' ? 'Annual Leave' : '')
+        };
+      }
+
+      saveState();
+      closeDayDetailModal();
+      renderApp();
+      showToast(`Updated ${formatDisplayDate(activeModalDateISO, false)}`, 'indigo');
+    }
+
+    function closeDayDetailModal() {
+      const modal = document.getElementById('dayDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalDateISO = null;
+    }
+
+    function quickJumpRangeFromDay() {
+      const startISO = activeModalDateISO;
+      closeDayDetailModal();
+      openRangeHolidayModal(startISO);
+    }
+
+    /*************************************************************************
+     * STATISTICS & SIDEBAR HOLIDAY SUMMARY PANEL
+     *************************************************************************/
+    function updateVisibleStatistics() {
+      const months = getVisibleMonthsList();
+      let baseShifts = 0;
+      let monWedShifts = 0;
+      let thuSatShifts = 0;
+      let ptoShiftsUsed = 0;
+      let totalHolidayMarked = 0;
+      let overtimeShifts = 0;
+      let netWorked = 0;
+      let totalDaysInPeriod = 0;
+
+      months.forEach(({ year, month0 }) => {
+        const daysInMonth = new Date(Date.UTC(year, month0 + 1, 0)).getUTCDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          totalDaysInPeriod++;
+          const iso = toISODate(year, month0, d);
+          const info = getEffectiveDayDetails(iso);
+          if (info.isBaseWorkDay) {
+            baseShifts++;
+            if (info.blockType === 'MON_WED') monWedShifts++;
+            else thuSatShifts++;
+          }
+          if (info.isPTOUsed) ptoShiftsUsed++;
+          if (info.isHolidayVisual) totalHolidayMarked++;
+          if (info.isOvertime) overtimeShifts++;
+          if (info.isActualWorked) netWorked++;
+        }
+      });
+
+      const totalDaysOff = totalDaysInPeriod - netWorked;
+
+      document.getElementById('statScheduledShifts').textContent = baseShifts;
+      document.getElementById('statBlockBreakdown').textContent = `${monWedShifts} Mon–Wed • ${thuSatShifts} Thu–Sat`;
+      document.getElementById('statHolidaysUsed').textContent = ptoShiftsUsed;
+      document.getElementById('statTotalHolidayDays').textContent = `${totalHolidayMarked} calendar day${totalHolidayMarked === 1 ? '' : 's'} marked`;
+      document.getElementById('statOvertime').textContent = overtimeShifts;
+      document.getElementById('statNetWorked').textContent = netWorked;
+      document.getElementById('statDaysOffCount').textContent = `${totalDaysOff} total rest/off days`;
+    }
+
+    function renderSidebarSummary() {
+      // Update Cycle Anchor Card
+      document.getElementById('sidebarAnchorDisplay').textContent = formatDisplayDate(state.anchorMondayISO, true);
+      document.getElementById('sidebarShiftHoursDisplay').textContent = state.shiftHours;
+
+      // Group contiguous holiday dates or same-note blocks for a clean summary list
+      const allHolidayISOs = Object.keys(state.overrides)
+        .filter(iso => state.overrides[iso]?.status === 'holiday')
+        .sort();
+
+      // Calculate Annual Allowance for current viewed year
+      const yearStr = String(state.currentYear);
+      let yearPTOUsed = 0;
+      allHolidayISOs.forEach(iso => {
+        if (iso.startsWith(yearStr)) {
+          const base = getBaseShiftInfo(iso);
+          if (base.isBaseWorkDay) yearPTOUsed++;
+        }
+      });
+
+      document.getElementById('allowanceYearLabel').textContent = yearStr;
+      document.getElementById('annualAllowanceInput').value = state.annualAllowance;
+      document.getElementById('allowanceUsedText').textContent = yearPTOUsed;
+
+      const remaining = Math.max(0, state.annualAllowance - yearPTOUsed);
+      document.getElementById('allowanceRemainingText').textContent = `${remaining} shift${remaining === 1 ? '' : 's'} remaining in ${yearStr}`;
+      const pct = Math.min(100, Math.round((yearPTOUsed / Math.max(1, state.annualAllowance)) * 100));
+      document.getElementById('allowanceProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('totalHolidayBadge').textContent = `${allHolidayISOs.length} Marked`;
+
+      const listContainer = document.getElementById('holidayBookingsList');
+      const clearWrap = document.getElementById('clearAllHolidaysWrap');
+
+      if (Object.keys(state.overrides).length > 0) {
+        clearWrap.classList.remove('hidden');
+      } else {
+        clearWrap.classList.add('hidden');
+      }
+
+      if (allHolidayISOs.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-8 px-3 rounded-xl bg-slate-950/50 border border-slate-800/80">
+            <i class="ph-duotone ph-island text-3xl text-slate-600 mb-2"></i>
+            <p class="text-xs font-semibold text-slate-400">No holidays booked yet</p>
+            <p class="text-[11px] text-slate-500 mt-1">Click "Add Date Range" or toggle "Multi-Select Holidays" to mark your time off.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group consecutive dates (or dates within same week sharing same note) into blocks
+      const groups = [];
+      allHolidayISOs.forEach(iso => {
+        const note = state.overrides[iso].note || 'Annual Leave';
+        const base = getBaseShiftInfo(iso);
+        const prevGroup = groups[groups.length - 1];
+
+        if (prevGroup && prevGroup.note === note) {
+          const dayGap = Math.round((isoToUTCNoon(iso) - isoToUTCNoon(prevGroup.endISO)) / 86400000);
+          if (dayGap <= 5) {
+            prevGroup.endISO = iso;
+            prevGroup.dates.push(iso);
+            if (base.isBaseWorkDay) prevGroup.ptoCount++;
+            return;
+          }
+        }
+
+        groups.push({
+          note,
+          startISO: iso,
+          endISO: iso,
+          dates: [iso],
+          ptoCount: base.isBaseWorkDay ? 1 : 0
+        });
+      });
+
+      listContainer.innerHTML = groups.map((g, idx) => {
+        const isSingle = g.startISO === g.endISO;
+        const dateRangeLabel = isSingle
+          ? formatDisplayDate(g.startISO, true)
+          : `${formatDisplayDate(g.startISO, false)} – ${formatDisplayDate(g.endISO, false)}`;
+
+        const encodedDates = encodeURIComponent(JSON.stringify(g.dates));
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 transition group">
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="jumpToISO('${g.startISO}')" class="cursor-pointer flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <h4 class="text-xs font-bold text-white group-hover:text-amber-300 transition">${escapeHTML(g.note)}</h4>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">${dateRangeLabel}</p>
+              </div>
+              <button onclick="removeHolidayGroup('${encodedDates}')" title="Remove this holiday booking" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition">
+                <i class="ph-bold ph-trash text-sm"></i>
+              </button>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+              <span class="text-emerald-400 font-semibold">${g.ptoCount} work shift${g.ptoCount === 1 ? '' : 's'} used</span>
+              <span class="text-slate-500">${g.dates.length} day${g.dates.length === 1 ? '' : 's'} marked</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeHolidayGroup(encodedDatesJson) {
+      const dates = JSON.parse(decodeURIComponent(encodedDatesJson));
+      dates.forEach(iso => {
+        delete state.overrides[iso];
+      });
+      saveState();
+      renderApp();
+      showToast(`Removed ${dates.length} holiday date(s).`, 'indigo');
+    }
+
+    function updateAnnualAllowance(val) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num > 0) {
+        state.annualAllowance = num;
+        saveState();
+        renderSidebarSummary();
+      }
+    }
+
+    function jumpToISO(isoStr) {
+      const { year, month0 } = parseISODate(isoStr);
+      state.currentYear = year;
+      state.currentMonth = month0;
+      saveState();
+      renderApp();
+    }
+
+    /*************************************************************************
+     * NAVIGATION & CYCLE ANCHOR CONFIGURATION
+     *************************************************************************/
+    function navigatePeriod(delta) {
+      const step = state.viewMode === 'month' ? 1 : (state.viewMode === 'quarter' ? 3 : 12);
+      const d = new Date(Date.UTC(state.currentYear, state.currentMonth + delta * step, 1));
+      state.currentYear = d.getUTCFullYear();
+      state.currentMonth = d.getUTCMonth();
+      saveState();
+      renderApp();
+    }
+
+    function goToToday() {
+      const now = new Date();
+      state.currentYear = now.getFullYear();
+      state.currentMonth = now.getMonth();
+      saveState();
+      renderApp();
+      showToast(`Jumped to ${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`, 'indigo');
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      saveState();
+      renderApp();
+    }
+
+    function openAnchorModal() {
+      document.getElementById('anchorDateInput').value = state.anchorMondayISO;
+      document.getElementById('anchorWeekOffsetSelect').value = '0';
+      document.getElementById('shiftHoursInput').value = state.shiftHours;
+      const modal = document.getElementById('anchorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAnchorModal() {
+      const modal = document.getElementById('anchorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAnchorSettings() {
+      const pickedISO = document.getElementById('anchorDateInput').value;
+      const weekOffset = parseInt(document.getElementById('anchorWeekOffsetSelect').value, 10) || 0;
+      const shiftHours = document.getElementById('shiftHoursInput').value.trim() || '07:00 – 19:00';
+
+      if (!pickedISO) {
+        showToast('Please select a valid reference date.', 'amber');
+        return;
+      }
+
+      // Snap picked date to Monday of that week, then subtract weekOffset * 7 days so anchorMondayISO is always Week 1 Monday
+      const pickedMondayISO = getMondayOfISOWeek(pickedISO);
+      const trueWeek1MondayISO = addDaysISO(pickedMondayISO, -(weekOffset * 7));
+
+      state.anchorMondayISO = trueWeek1MondayISO;
+      state.shiftHours = shiftHours;
+      saveState();
+      closeAnchorModal();
+      renderApp();
+      showToast(`8-Week cycle anchor updated (Week 1 = ${formatDisplayDate(trueWeek1MondayISO, false)})`, 'emerald');
+    }
+
+    /*************************************************************************
+     * CLEAR ALL CONFIRMATION MODAL
+     *************************************************************************/
+    function openConfirmClearModal() {
+      const m = document.getElementById('confirmClearModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmClearModal() {
+      const m = document.getElementById('confirmClearModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmClearAllOverrides() {
+      state.overrides = {};
+      selectedDatesSet.clear();
+      saveState();
+      closeConfirmClearModal();
+      renderApp();
+      showToast('All custom holidays & overrides have been reset.', 'indigo');
+    }
+
+    /*************************************************************************
+     * EXPORT TO .ICS CALENDAR FILE (Google / Apple / Outlook)
+     *************************************************************************/
+    function exportICS() {
+      const months = getVisibleMonthsList();
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//3On4Off Shift Schedule Planner//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+
+      const startParts = parseShiftStartTime();
+      const startHH = String(startParts.hours).padStart(2, '0');
+      const startMM = String(startParts.minutes).padStart(2, '0');
+      const endTotalMin = (startParts.hours * 60 + startParts.minutes + 12 * 60) % (24 * 60);
+      const endHH = String(Math.floor(endTotalMin / 60)).padStart(2, '0');
+      const endMM = String(endTotalMin % 60).padStart(2, '0');
+      const crossesMidnight = (startParts.hours * 60 + startParts.minutes + 12 * 60) >= 24 * 60;
+
+      months.forEach(({ year, month0 }) => {
+        const daysInMonth = new Date(Date.UTC(year, month0 + 1, 0)).getUTCDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toISODate(year, month0, d);
+          const nextIso = addDaysISO(iso, 1);
+          const dtStartDate = iso.replace(/-/g, '');
+          const dtEndDate = nextIso.replace(/-/g, '');
+          const info = getEffectiveDayDetails(iso);
+
+          const isWorkingDay = ['work', 'swap_work', 'overtime'].includes(info.effectiveType);
+
+          if (info.effectiveType === 'holiday') {
+            lines.push(
+              'BEGIN:VEVENT',
+              `UID:shift-${dtStartDate}@3on4offplanner.local`,
+              `DTSTART;VALUE=DATE:${dtStartDate}`,
+              `DTEND;VALUE=DATE:${dtEndDate}`,
+              `SUMMARY:Holiday: ${info.note || 'Annual Leave'}`,
+              `DESCRIPTION:Cycle Week ${info.cycleWeekNumber} (${info.blockLabel} Block) ${info.note ? '- ' + info.note : ''}`,
+              'END:VEVENT'
+            );
+          } else if (isWorkingDay) {
+            const summary = info.effectiveType === 'overtime'
+              ? `Overtime Shift (${state.shiftHours})`
+              : `Work Shift (${info.blockLabel} - ${state.shiftHours})`;
+            const evEndDate = crossesMidnight ? dtEndDate : dtStartDate;
+            lines.push(
+              'BEGIN:VEVENT',
+              `UID:shift-${dtStartDate}@3on4offplanner.local`,
+              `DTSTART:${dtStartDate}T${startHH}${startMM}00`,
+              `DTEND:${evEndDate}T${endHH}${endMM}00`,
+              `SUMMARY:${summary}`,
+              `DESCRIPTION:Cycle Week ${info.cycleWeekNumber} (${info.blockLabel} Block) ${info.note ? '- ' + info.note : ''}`
+            );
+            if (state.alarmsEnabled !== false) {
+              lines.push(
+                'BEGIN:VALARM',
+                'TRIGGER:-PT75M',
+                'ACTION:DISPLAY',
+                `DESCRIPTION:Shift starts in 75 minutes (${startHH}:${startMM})`,
+                'END:VALARM',
+                'BEGIN:VALARM',
+                'TRIGGER:-PT60M',
+                'ACTION:DISPLAY',
+                `DESCRIPTION:Shift starts in 60 minutes (${startHH}:${startMM})`,
+                'END:VALARM'
+              );
+            }
+            lines.push('END:VEVENT');
+          }
+        }
+      });
+
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `3on-4off-schedule-${state.currentYear}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded .ICS with 75m & 60m shift alarms!', 'emerald');
+    }
+
+    /*************************************************************************
+     * HELPERS: TOAST & HTML ESCAPING
+     *************************************************************************/
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, color = 'indigo') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colorClasses = {
+        emerald: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        amber: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        indigo: 'bg-slate-900/95 border-indigo-500/50 text-indigo-200'
+      }[color] || 'bg-slate-900/95 border-slate-700 text-white';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colorClasses}`;
+      toast.innerHTML = `<i class="ph-bold ph-check-circle text-base"></i><span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+  
+
+    /*************************************************************************
+     * SHIFT ALARM MANAGER (75 MIN & 60 MIN BEFORE SHIFT ON ALL WORKING DAYS)
+     *************************************************************************/
+    const ALARM_OFFSETS_MIN = [75, 60];
+    const firedWebAlarms = new Set();
+    let webAlarmIntervalId = null;
+
+    function parseShiftStartTime() {
+      const raw = (state.shiftStartTime || '').trim();
+      let match = raw.match(/^(\d{1,2}):(\d{2})$/);
+      if (!match && state.shiftHours) {
+        match = state.shiftHours.match(/(\d{1,2}):(\d{2})/);
+      }
+      const hours = match ? Math.min(23, Math.max(0, parseInt(match[1], 10))) : 7;
+      const minutes = match ? Math.min(59, Math.max(0, parseInt(match[2], 10))) : 0;
+      return { hours, minutes };
+    }
+
+    function formatMinusMinutes(hours, minutes, minusMin) {
+      let total = hours * 60 + minutes - minusMin;
+      if (total < 0) total += 24 * 60;
+      const h = String(Math.floor(total / 60)).padStart(2, '0');
+      const m = String(total % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function updateAlarmUI() {
+      const { hours, minutes } = parseShiftStartTime();
+      const startStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+      const toggleEl = document.getElementById('alarmsEnabledToggle');
+      const inputEl = document.getElementById('alarmShiftStartInput');
+      const a75El = document.getElementById('alarm75TimeDisplay');
+      const a60El = document.getElementById('alarm60TimeDisplay');
+      const statusEl = document.getElementById('alarmStatusText');
+
+      if (toggleEl) toggleEl.checked = state.alarmsEnabled !== false;
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = startStr;
+      if (a75El) a75El.textContent = formatMinusMinutes(hours, minutes, 75);
+      if (a60El) a60El.textContent = formatMinusMinutes(hours, minutes, 60);
+
+      if (statusEl) {
+        if (state.alarmsEnabled === false) {
+          statusEl.textContent = 'Pre-shift alarms are currently paused.';
+        } else {
+          const isNative = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications);
+          statusEl.textContent = isNative
+            ? 'Native Android alarms active (next 30 working days).'
+            : 'Web/PWA alarms active + included in .ICS export.';
+        }
+      }
+    }
+
+    function toggleAlarmsEnabled(enabled) {
+      state.alarmsEnabled = !!enabled;
+      saveState();
+      updateAlarmUI();
+      syncShiftAlarms(true);
+    }
+
+    function updateShiftStartTime(val) {
+      if (!val || !/^\d{2}:\d{2}$/.test(val)) return;
+      state.shiftStartTime = val;
+      if (state.shiftHours && /^\d{1,2}:\d{2}/.test(state.shiftHours)) {
+        state.shiftHours = state.shiftHours.replace(/^\d{1,2}:\d{2}/, val);
+      }
+      saveState();
+      updateAlarmUI();
+      syncShiftAlarms(true);
+    }
+
+    function getUpcomingWorkingShiftAlarms(daysAhead = 45) {
+      const { hours, minutes } = parseShiftStartTime();
+      const now = new Date();
+      const todayISO = toISODate(now.getFullYear(), now.getMonth(), now.getDate());
+      const upcoming = [];
+
+      for (let i = 0; i <= daysAhead; i++) {
+        const iso = addDaysISO(todayISO, i);
+        const info = getEffectiveDayDetails(iso);
+        const isWorkingDay = ['work', 'swap_work', 'overtime'].includes(info.effectiveType);
+        if (!isWorkingDay) continue;
+
+        const [y, m, d] = iso.split('-').map(Number);
+        const shiftDate = new Date(y, m - 1, d, hours, minutes, 0, 0);
+
+        ALARM_OFFSETS_MIN.forEach((offsetMin) => {
+          const alarmDate = new Date(shiftDate.getTime() - offsetMin * 60 * 1000);
+          if (alarmDate.getTime() > now.getTime()) {
+            upcoming.push({
+              id: Number(`${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`.slice(-7)) * 10 + (offsetMin === 75 ? 1 : 2),
+              iso,
+              offsetMin,
+              alarmDate,
+              title: offsetMin === 75 ? 'Shift Alarm (75 min before)' : 'Shift Alarm (60 min before)',
+              body: `Your ${info.effectiveType === 'overtime' ? 'Overtime' : 'Work'} shift starts at ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}.`
+            });
+          }
+        });
+      }
+      return upcoming.slice(0, 60);
+    }
+
+    async function syncShiftAlarms(showFeedback = false) {
+      updateAlarmUI();
+      const LocalNotifications = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+
+      if (LocalNotifications) {
+        try {
+          const perm = await LocalNotifications.requestPermissions();
+          if (perm.display !== 'granted') {
+            if (showFeedback) showToast('Enable notification permissions in Android settings for alarms.', 'amber');
+            return;
+          }
+
+          const pending = await LocalNotifications.getPending();
+          if (pending && pending.notifications && pending.notifications.length > 0) {
+            await LocalNotifications.cancel({ notifications: pending.notifications });
+          }
+
+          if (state.alarmsEnabled === false) {
+            if (showFeedback) showToast('All scheduled shift alarms cancelled.', 'indigo');
+            return;
+          }
+
+          try {
+            await LocalNotifications.createChannel({
+              id: 'shift_alarms',
+              name: 'Shift Alarms',
+              description: '75 min and 60 min pre-shift alarms',
+              importance: 5,
+              visibility: 1,
+              vibration: true
+            });
+          } catch (chErr) {}
+
+          const upcoming = getUpcomingWorkingShiftAlarms(45);
+          if (upcoming.length > 0) {
+            await LocalNotifications.schedule({
+              notifications: upcoming.map(a => ({
+                id: a.id,
+                title: a.title,
+                body: a.body,
+                channelId: 'shift_alarms',
+                schedule: { at: a.alarmDate, allowWhileIdle: true },
+                smallIcon: 'ic_stat_icon_config_sample',
+                actionTypeId: '',
+                extra: { iso: a.iso, offsetMin: a.offsetMin }
+              }))
+            });
+          }
+          if (showFeedback) showToast(`Synced ${upcoming.length} native shift alarms (75m & 60m)!`, 'emerald');
+        } catch (err) {
+          console.error('Native alarm sync error:', err);
+          if (showFeedback) showToast('Could not sync native alarms: ' + (err.message || err), 'rose');
+        }
+      } else {
+        if (state.alarmsEnabled !== false && 'Notification' in window && Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch (e) {}
+        }
+        startWebAlarmWatcher();
+        if (showFeedback) {
+          const count = state.alarmsEnabled === false ? 0 : getUpcomingWorkingShiftAlarms(30).length;
+          showToast(state.alarmsEnabled === false ? 'Shift alarms paused.' : `Alarms active (${count} upcoming in next 30d).`, 'emerald');
+        }
+      }
+    }
+
+    function startWebAlarmWatcher() {
+      if (webAlarmIntervalId) clearInterval(webAlarmIntervalId);
+      webAlarmIntervalId = setInterval(() => {
+        if (state.alarmsEnabled === false) return;
+        const now = new Date();
+        const upcoming = getUpcomingWorkingShiftAlarms(2);
+        upcoming.forEach((a) => {
+          const diffMs = a.alarmDate.getTime() - now.getTime();
+          const key = `${a.iso}-${a.offsetMin}`;
+          if (diffMs <= 30000 && diffMs >= -30000 && !firedWebAlarms.has(key)) {
+            firedWebAlarms.add(key);
+            testAlarmSound();
+            showToast(`${a.title}: ${a.body}`, 'amber');
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try { new Notification(a.title, { body: a.body }); } catch (e) {}
+            }
+          }
+        });
+      }, 30000);
+    }
+
+    function testAlarmSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.25, 0.5].forEach((delay, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 2 ? 1046.5 : 880, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.23);
+        });
+        showToast('Alarm chime tested!', 'amber');
+      } catch (e) {
+        showToast('Alarm triggered (audio blocked by browser).', 'amber');
+      }
+    }
+
+    const _origSaveState = saveState;
+    saveState = function() {
+      _origSaveState();
+      updateAlarmUI();
+      clearTimeout(window._alarmSyncTimer);
+      window._alarmSyncTimer = setTimeout(() => syncShiftAlarms(false), 600);
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAlarmUI();
+      syncShiftAlarms(false);
+    });
+
+
+    /*************************************************************************
+     * LIVE CLOCK, TODAY STATUS & CUSTOM SHIFT PATTERN BUILDER
+     *************************************************************************/
+    let draftCustomPattern = ['W','W','W','O','O','O','O'];
+
+    function updateLiveClock() {
+      const now = new Date();
+      const timeEl = document.getElementById('liveClockTime');
+      const dateEl = document.getElementById('liveClockDate');
+      const tzEl = document.getElementById('liveClockTimezone');
+      const pillEl = document.getElementById('todayShiftStatusPill');
+
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      if (tzEl) {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          tzEl.textContent = tz ? `Timezone: ${tz}` : 'Local Device Time';
+        } catch (e) {}
+      }
+      if (pillEl) {
+        const todayISO = toISODate(now.getFullYear(), now.getMonth(), now.getDate());
+        const info = getEffectiveDayDetails(todayISO);
+        if (['work', 'swap_work', 'overtime'].includes(info.effectiveType)) {
+          pillEl.textContent = info.effectiveType === 'overtime' ? 'Today: OVERTIME' : 'Today: WORK SHIFT';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-blue-500/20 text-blue-300 border-blue-500/40';
+        } else if (info.effectiveType === 'holiday') {
+          pillEl.textContent = 'Today: HOLIDAY';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-amber-500/20 text-amber-300 border-amber-500/40';
+        } else if (info.effectiveType === 'sick') {
+          pillEl.textContent = 'Today: SICK / ABSENCE';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else {
+          pillEl.textContent = 'Today: REST / OFF';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        }
+      }
+    }
+
+    function renderCustomPatternButtons() {
+      const container = document.getElementById('customPatternButtons');
+      if (!container) return;
+      container.innerHTML = draftCustomPattern.map((val, idx) => {
+        const isWork = val === 'W';
+        const cls = isWork
+          ? 'bg-blue-500 text-white border-blue-400'
+          : 'bg-slate-800 text-slate-300 border-slate-700';
+        return `<button type="button" onclick="toggleCustomPatternDay(${idx})" class="w-9 h-9 rounded-lg border font-extrabold text-xs flex flex-col items-center justify-center leading-none transition ${cls}">
+          <span>${val}</span>
+          <span class="text-[8px] opacity-75 mt-0.5">D${idx+1}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleCustomPatternDay(idx) {
+      draftCustomPattern[idx] = draftCustomPattern[idx] === 'W' ? 'O' : 'W';
+      renderCustomPatternButtons();
+    }
+
+    function addCustomPatternDay(val) {
+      if (draftCustomPattern.length >= 28) return;
+      draftCustomPattern.push(val);
+      renderCustomPatternButtons();
+    }
+
+    function removeLastCustomPatternDay() {
+      if (draftCustomPattern.length <= 2) return;
+      draftCustomPattern.pop();
+      renderCustomPatternButtons();
+    }
+
+    function applyCustomPreset(preset) {
+      const map = {
+        '3on4off': ['W','W','W','O','O','O','O'],
+        '4on4off': ['W','W','W','W','O','O','O','O'],
+        '2on2off': ['W','W','O','O'],
+        '5on2off': ['W','W','W','W','W','O','O']
+      };
+      if (map[preset]) {
+        draftCustomPattern = [...map[preset]];
+        renderCustomPatternButtons();
+      }
+    }
+
+    function togglePatternModeUI() {
+      const mode = document.getElementById('patternModeSelect')?.value || '8week';
+      const builder = document.getElementById('customPatternBuilder');
+      if (builder) {
+        if (mode === 'custom') builder.classList.remove('hidden');
+        else builder.classList.add('hidden');
+      }
+    }
+
+    // Wrap openAnchorModal and saveAnchorSettings
+    const _origOpenAnchorModal = openAnchorModal;
+    openAnchorModal = function() {
+      _origOpenAnchorModal();
+      const modeSel = document.getElementById('patternModeSelect');
+      if (modeSel) modeSel.value = state.patternMode || '8week';
+      draftCustomPattern = Array.isArray(state.customPattern) && state.customPattern.length > 0
+        ? [...state.customPattern]
+        : ['W','W','W','O','O','O','O'];
+      renderCustomPatternButtons();
+      togglePatternModeUI();
+    };
+
+    const _origSaveAnchorSettings = saveAnchorSettings;
+    saveAnchorSettings = function() {
+      const mode = document.getElementById('patternModeSelect')?.value || '8week';
+      state.patternMode = mode;
+      if (mode === 'custom') {
+        const pickedISO = document.getElementById('anchorDateInput').value;
+        const shiftHours = document.getElementById('shiftHoursInput').value.trim() || '07:00 – 19:00';
+        if (!pickedISO) {
+          showToast('Please select a valid start date.', 'amber');
+          return;
+        }
+        state.anchorMondayISO = pickedISO;
+        state.shiftHours = shiftHours;
+        state.customPattern = [...draftCustomPattern];
+        saveState();
+        closeAnchorModal();
+        renderApp();
+        updateLiveClock();
+        showToast(`Custom ${draftCustomPattern.length}-day shift pattern saved!`, 'emerald');
+      } else {
+        _origSaveAnchorSettings();
+        updateLiveClock();
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+    });
+
+  </script>
+</body>
+</html>
